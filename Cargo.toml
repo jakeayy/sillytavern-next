@@ -1,0 +1,38 @@
+[package]
+name = "stnext"
+version = "0.1.0"
+edition = "2024"
+description = "Single-binary roleplay chat frontend inspired by SillyTavern"
+license = "MIT"
+repository = "https://github.com/jakeayy/sillytavern-next"
+
+[dependencies]
+anyhow = "1.0.105"
+argon2 = "0.5"
+axum = { version = "0.8", features = ["multipart", "macros"] }
+base64 = "0.22"
+bytes = "1.12.2"
+crc32fast = "1.5.6"
+flate2 = "1.1.11"
+futures-util = "0.3.34"
+hex = "0.4.3"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+mime_guess = "2.0.5"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "stream", "json", "gzip", "brotli", "http2", "query", "system-proxy"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+rust-embed = { version = "8.14.0", features = ["mime-guess"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10"
+tokio = { version = "1.54.2", features = ["full"] }
+tower-http = { version = "0.7.1", features = ["compression-gzip", "compression-br", "trace", "set-header", "limit"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"

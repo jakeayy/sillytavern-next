@@ -1,0 +1,9 @@
+{
+  "name": "SillyTavern Next",
+  "short_name": "ST Next",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16161a",
+  "theme_color": "#16161a",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

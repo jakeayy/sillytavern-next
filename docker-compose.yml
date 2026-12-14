@@ -1,0 +1,20 @@
+services:
+  stnext:
+    image: ghcr.io/jakeayy/sillytavern-next:latest
+    build: .
+    container_name: stnext
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - stnext-data:/data
+    environment:
+      # Optional: fix the password here instead of choosing it on first visit.
+      # STN_PASSWORD: change-me
+      # Set both when running behind an HTTPS reverse proxy.
+      # STN_TRUST_PROXY: "1"
+      # STN_SECURE_COOKIES: "1"
+      RUST_LOG: stnext=info
+
+volumes:
+  stnext-data:
